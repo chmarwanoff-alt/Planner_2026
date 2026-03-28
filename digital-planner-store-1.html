@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Planner 2026 — Plan Intentionally</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #2C4A3E;
+    --forest-mid: #3D6B5E;
+    --sage: #6B8F71;
+    --mint: #C8DDD0;
+    --gold: #C9A96E;
+    --gold-lt: #EAD9B8;
+    --ivory: #FAF8F5;
+    --ivory-dark: #F2F0EB;
+    --ink: #1A1A1A;
+    --grey: #6B6B6B;
+    --light: #E8E4DC;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: var(--forest);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: #1a3830;
+    top: -150px; right: -150px;
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(201,169,110,0.08);
+    bottom: 80px; left: 60px;
+    pointer-events: none;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,169,110,0.15);
+    border: 1px solid rgba(201,169,110,0.3);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    padding: 6px 14px;
+    border-radius: 100px;
+    width: fit-content;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 76px);
+    font-weight: 300;
+    color: var(--ivory);
+    line-height: 1.05;
+    margin-bottom: 8px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-title strong {
+    display: block;
+    font-weight: 600;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--mint);
+    line-height: 1.7;
+    max-width: 400px;
+    margin: 24px 0 40px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .stat { text-align: left; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(200,221,208,0.7);
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 80px 80px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Planner mockup */
+  .mockup-wrap {
+    position: relative;
+    animation: floatUp 0.8s ease 0.2s both;
+  }
+
+  .mockup {
+    width: 280px;
+    height: 380px;
+    background: var(--ivory-dark);
+    border-radius: 12px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .mockup-top {
+    height: 70px;
+    background: var(--forest-mid);
+    display: flex;
+    align-items: flex-end;
+    padding: 0 20px 14px;
+  }
+
+  .mockup-top-label {
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    color: var(--mint);
+    font-weight: 500;
+  }
+
+  .mockup-body { padding: 20px; }
+
+  .mockup-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 600;
+    color: var(--forest);
+    line-height: 1;
+  }
+
+  .mockup-day {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--grey);
+    margin-top: 2px;
+    margin-bottom: 16px;
+  }
+
+  .mockup-gold-line {
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 14px;
+  }
+
+  .mockup-section { margin-bottom: 12px; }
+  .mockup-section-title {
+    font-size: 7px;
+    letter-spacing: 0.14em;
+    color: var(--forest);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .mockup-line {
+    height: 1px;
+    background: var(--light);
+    margin-bottom: 5px;
+    border-radius: 1px;
+  }
+  .mockup-line.short { width: 70%; }
+  .mockup-line.shorter { width: 50%; }
+
+  .mockup-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .mockup-check-box {
+    width: 8px; height: 8px;
+    border: 1px solid var(--sage);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .mockup-check-line {
+    height: 1px;
+    flex: 1;
+    background: var(--light);
+  }
+
+  /* Floating cards */
+  .float-card {
+    position: absolute;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+    padding: 12px 16px;
+    white-space: nowrap;
+  }
+
+  .float-card-1 {
+    top: -20px; right: -60px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .float-card-2 {
+    bottom: 30px; left: -70px;
+    animation: float 3s ease-in-out infinite 1.5s;
+  }
+
+  .float-label {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--grey);
+    margin-bottom: 4px;
+  }
+  .float-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--forest);
+  }
+
+  /* ── SECTION COMMON ───────────────────────────────────── */
+  section { padding: 100px 80px; }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--sage);
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-tag::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    color: var(--forest);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--grey);
+    line-height: 1.7;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* ── FEATURES ─────────────────────────────────────────── */
+  .features { background: var(--ivory-dark); }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+    background: var(--light);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .feature-card {
+    background: var(--ivory);
+    padding: 36px 32px;
+    transition: background 0.3s;
+  }
+  .feature-card:hover { background: white; }
+
+  .feature-icon {
+    width: 44px; height: 44px;
+    background: var(--forest);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+  }
+
+  .feature-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 10px;
+  }
+
+  .feature-desc {
+    font-size: 13.5px;
+    color: var(--grey);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── INSIDE LOOK ──────────────────────────────────────── */
+  .inside { background: var(--forest); }
+  .inside .section-title { color: var(--ivory); }
+  .inside .section-sub { color: var(--mint); opacity: 0.8; }
+  .inside .section-tag { color: var(--gold); }
+
+  .pages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 56px;
+  }
+
+  .page-card {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .page-card:hover { transform: translateY(-4px); }
+
+  .page-card-bg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .page-card-daily .page-card-bg { background: linear-gradient(135deg, #fff 0%, #F2F0EB 100%); }
+  .page-card-weekly .page-card-bg { background: linear-gradient(135deg, #F2F0EB 0%, #E0F0EE 100%); }
+  .page-card-monthly .page-card-bg { background: linear-gradient(135deg, #1A1A1A 0%, #2C4A3E 100%); }
+  .page-card-habit .page-card-bg { background: linear-gradient(135deg, #FAF8F5 0%, #EAD9B8 100%); }
+
+  .page-card-inner {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-card-header {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+  }
+
+  .page-card-daily .page-card-header { background: #6B8F71; color: white; }
+  .page-card-weekly .page-card-header { background: #3D6B5E; color: white; }
+  .page-card-monthly .page-card-header { background: #1A1A1A; color: #C8DDD0; }
+  .page-card-habit .page-card-header { background: #C9A96E; color: white; }
+
+  .page-card-content { padding: 14px; flex: 1; }
+
+  .page-card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .page-card-daily .page-card-num,
+  .page-card-weekly .page-card-num { color: #2C4A3E; }
+  .page-card-monthly .page-card-num { color: var(--gold); }
+  .page-card-habit .page-card-num { color: #2C4A3E; }
+
+  .page-card-label {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    color: var(--grey);
+    margin-bottom: 12px;
+  }
+  .page-card-monthly .page-card-label { color: rgba(200,221,208,0.6); }
+
+  .mini-lines { display: flex; flex-direction: column; gap: 4px; }
+  .mini-line {
+    height: 1px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 1px;
+  }
+  .page-card-monthly .mini-line { background: rgba(255,255,255,0.12); }
+  .mini-line.w80 { width: 80%; }
+  .mini-line.w60 { width: 60%; }
+  .mini-line.w70 { width: 70%; }
+
+  .mini-dots {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+    margin-top: 10px;
+  }
+  .mini-dot {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgba(201,169,110,0.3);
+    border: 1px solid rgba(201,169,110,0.5);
+  }
+
+  .page-type-label {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+  .page-card-daily .page-type-label { background: rgba(44,74,62,0.1); color: #2C4A3E; }
+  .page-card-weekly .page-type-label { background: rgba(44,74,62,0.1); color: #2C4A3E; }
+  .page-card-monthly .page-type-label { background: rgba(201,169,110,0.2); color: var(--gold); }
+  .page-card-habit .page-type-label { background: rgba(201,169,110,0.15); color: #8B6340; }
+
+  /* ── PRICING ──────────────────────────────────────────── */
+  .pricing {
+    background: var(--ivory);
+    text-align: center;
+  }
+
+  .pricing .section-tag { justify-content: center; }
+  .pricing .section-tag::before { display: none; }
+  .pricing .section-sub { margin: 0 auto; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .plan {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .plan:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(44,74,62,0.15);
+  }
+
+  /* PLAN 1: Single month */
+  .plan-single {
+    background: white;
+    border: 2px solid var(--light);
+  }
+
+  /* PLAN 2: Full year — FEATURED */
+  .plan-year {
+    background: var(--forest);
+    border: 2px solid var(--forest);
+    transform: scale(1.04);
+  }
+  .plan-year:hover {
+    transform: scale(1.04) translateY(-6px);
+  }
+
+  /* PLAN 3: Subscription */
+  .plan-sub {
+    background: white;
+    border: 2px solid var(--light);
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: 16px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: white;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    padding: 4px 14px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .plan-top {
+    padding: 48px 32px 32px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .plan-year .plan-top { border-bottom-color: rgba(255,255,255,0.1); }
+
+  .plan-icon { font-size: 28px; margin-bottom: 16px; }
+
+  .plan-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 6px;
+  }
+  .plan-year .plan-name { color: var(--ivory); }
+
+  .plan-tagline {
+    font-size: 12.5px;
+    color: var(--grey);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .plan-year .plan-tagline { color: rgba(200,221,208,0.8); }
+
+  .plan-price-wrap { margin-top: 24px; }
+
+  .plan-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--forest);
+    line-height: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+  }
+  .plan-year .plan-price { color: var(--gold); }
+
+  .plan-price sup {
+    font-size: 22px;
+    margin-top: 10px;
+    font-weight: 400;
+  }
+
+  .plan-period {
+    font-size: 12px;
+    color: var(--grey);
+    margin-top: 6px;
+    font-weight: 300;
+  }
+  .plan-year .plan-period { color: rgba(200,221,208,0.7); }
+
+  .plan-saving {
+    display: inline-block;
+    background: rgba(201,169,110,0.12);
+    color: #8B6340;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-top: 10px;
+  }
+  .plan-year .plan-saving {
+    background: rgba(201,169,110,0.2);
+    color: var(--gold);
+  }
+
+  .plan-features {
+    padding: 28px 32px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .plan-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    text-align: left;
+    font-weight: 300;
+    line-height: 1.4;
+  }
+  .plan-year .plan-feature { color: rgba(200,221,208,0.9); }
+
+  .plan-feature-icon {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: rgba(44,74,62,0.1);
+    color: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .plan-year .plan-feature-icon {
+    background: rgba(201,169,110,0.2);
+    color: var(--gold);
+  }
+
+  .plan-cta {
+    margin: 0 32px 32px;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    width: calc(100% - 64px);
+  }
+
+  .plan-single .plan-cta, .plan-sub .plan-cta {
+    background: var(--forest);
+    color: white;
+  }
+  .plan-single .plan-cta:hover, .plan-sub .plan-cta:hover {
+    background: var(--forest-mid);
+  }
+
+  .plan-year .plan-cta {
+    background: var(--gold);
+    color: white;
+  }
+  .plan-year .plan-cta:hover {
+    background: #b8905a;
+  }
+
+  /* ── TESTIMONIALS ─────────────────────────────────────── */
+  .testimonials { background: var(--ivory-dark); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .review {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid var(--light);
+  }
+
+  .review-stars { color: var(--gold); font-size: 14px; margin-bottom: 14px; }
+
+  .review-text {
+    font-size: 14px;
+    color: var(--grey);
+    line-height: 1.7;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .review-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .review-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .review-location { font-size: 11px; color: var(--grey); }
+
+  /* ── FAQ ──────────────────────────────────────────────── */
+  .faq { background: var(--ivory); }
+
+  .faq-list {
+    max-width: 680px;
+    margin: 56px auto 0;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--light);
+  }
+
+  .faq-q {
+    padding: 20px 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--forest);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+  }
+
+  .faq-q::after {
+    content: '+';
+    font-size: 20px;
+    color: var(--gold);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+
+  details[open] .faq-q::after { transform: rotate(45deg); }
+
+  .faq-a {
+    padding: 0 0 20px;
+    font-size: 14px;
+    color: var(--grey);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ───────────────────────────────────────────── */
+  footer {
+    background: var(--forest);
+    padding: 60px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--ivory);
+  }
+  .footer-brand em { font-style: italic; color: var(--gold); }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+  }
+  .footer-links a {
+    font-size: 12px;
+    color: var(--mint);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .footer-links a:hover { opacity: 1; }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(200,221,208,0.4);
+  }
+
+  /* ── ANIMATIONS ───────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ───────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 32px; }
+    section { padding: 60px 32px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .pages-grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .plan-year { transform: none; }
+    .plan-year:hover { transform: translateY(-6px); }
+    .reviews-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ──────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="badge">NEW FOR 2026</div>
+
+    <h1 class="hero-title">
+      Plan with<br>
+      <em>intention.</em><br>
+      <strong>Live fully.</strong>
+    </h1>
+
+    <p class="hero-sub">
+      The most complete digital planner for 2026 —
+      365 daily pages, 52 weekly reviews, 12 monthly calendars,
+      and a goal system that actually works.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">365</div>
+        <div class="stat-label">DAILY PAGES</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">455</div>
+        <div class="stat-label">TOTAL PAGES</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12</div>
+        <div class="stat-label">MONTHS</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="mockup-wrap">
+
+      <!-- Floating cards -->
+      <div class="float-card float-card-1">
+        <div class="float-label">TODAY'S PROGRESS</div>
+        <div class="float-val">Day 47 / 365</div>
+      </div>
+
+      <div class="float-card float-card-2">
+        <div class="float-label">HABITS COMPLETED</div>
+        <div class="float-val">8 / 12 ✓</div>
+      </div>
+
+      <!-- Main mockup -->
+      <div class="mockup">
+        <div class="mockup-top">
+          <span class="mockup-top-label">DAILY PLANNER · JANUARY 2026</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-date">01</div>
+          <div class="mockup-day">THURSDAY · JANUARY · 2026</div>
+          <div class="mockup-gold-line"></div>
+
+          <div class="mockup-section">
+            <div class="mockup-section-title">SCHEDULE</div>
+            <div class="mockup-line"></div>
+            <div class="mockup-line short"></div>
+            <div class="mockup-line"></div>
+            <div class="mockup-line shorter"></div>
+            <div class="mockup-line"></div>
+          </div>
+
+          <div class="mockup-section">
+            <div class="mockup-section-title">TODAY'S TASKS</div>
+            <div class="mockup-check"><div class="mockup-check-box"></div><div class="mockup-check-line"></div></div>
+            <div class="mockup-check"><div class="mockup-check-box"></div><div class="mockup-check-line" style="width:65%"></div></div>
+            <div class="mockup-check"><div class="mockup-check-box"></div><div class="mockup-check-line" style="width:80%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ───────────────────────────────────────────── -->
+<section class="features">
+  <div class="reveal">
+    <div class="section-tag">WHAT'S INSIDE</div>
+    <h2 class="section-title">Everything you need<br>to <em>own your year</em></h2>
+    <p class="section-sub">Carefully designed pages that work together as a complete system — from big-picture vision to daily action.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">📅</div>
+      <div class="feature-title">Daily Pages</div>
+      <div class="feature-desc">Hourly schedule, prioritized task lists (Must / Should / Could), notes dot-grid, mood tracker, and a space for your daily intention.</div>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">🗓</div>
+      <div class="feature-title">Weekly Overview</div>
+      <div class="feature-desc">7-day grid with top 3 goals, habit targets, and a dedicated weekly review with 7 reflection questions.</div>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="feature-icon">📆</div>
+      <div class="feature-title">Monthly Calendar</div>
+      <div class="feature-desc">Full calendar view with priorities panel, achievement log, and end-of-month reflection space.</div>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">🎯</div>
+      <div class="feature-title">Goal System</div>
+      <div class="feature-desc">Yearly vision page, quarterly breakdown, monthly milestones with a visual progress tracker, and weekly planning framework.</div>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-icon">⭕</div>
+      <div class="feature-title">Habit Tracker</div>
+      <div class="feature-desc">12 monthly habit trackers using the circle method — 14 habits per month with 31 trackable days each.</div>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="feature-icon">🌅</div>
+      <div class="feature-title">Rituals & Notes</div>
+      <div class="feature-desc">Morning ritual template, evening ritual template, and 5 dot-grid note pages for journaling and mind-mapping.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INSIDE LOOK ────────────────────────────────────────── -->
+<section class="inside">
+  <div class="reveal">
+    <div class="section-tag">PAGE PREVIEW</div>
+    <h2 class="section-title" style="color:var(--ivory)">A look <em>inside</em></h2>
+    <p class="section-sub">Four distinct page types with unique visual identities — easy to navigate, beautiful to use.</p>
+  </div>
+
+  <div class="pages-grid">
+    <div class="page-card page-card-daily reveal reveal-delay-1">
+      <div class="page-card-bg"></div>
+      <div class="page-card-inner">
+        <div class="page-card-header">DAILY PLANNER · JAN 2026</div>
+        <div class="page-card-content">
+          <div class="page-card-num">15</div>
+          <div class="page-card-label">THURSDAY · DAY 15 / 365</div>
+          <div class="mini-lines">
+            <div class="mini-line"></div>
+            <div class="mini-line w80"></div>
+            <div class="mini-line w60"></div>
+            <div class="mini-line"></div>
+            <div class="mini-line w70"></div>
+            <div class="mini-line w80"></div>
+            <div class="mini-line w60"></div>
+          </div>
+        </div>
+        <div class="page-type-label">DAILY</div>
+      </div>
+    </div>
+
+    <div class="page-card page-card-weekly reveal reveal-delay-2">
+      <div class="page-card-bg"></div>
+      <div class="page-card-inner">
+        <div class="page-card-header">WEEKLY PLANNER</div>
+        <div class="page-card-content">
+          <div class="page-card-num">03</div>
+          <div class="page-card-label">WEEK 03 · JAN 15–21</div>
+          <div class="mini-lines">
+            <div class="mini-line w80"></div>
+            <div class="mini-line"></div>
+            <div class="mini-line w60"></div>
+            <div class="mini-line w70"></div>
+            <div class="mini-line"></div>
+          </div>
+        </div>
+        <div class="page-type-label">WEEKLY</div>
+      </div>
+    </div>
+
+    <div class="page-card page-card-monthly reveal reveal-delay-3">
+      <div class="page-card-bg"></div>
+      <div class="page-card-inner">
+        <div class="page-card-header">MONTHLY CALENDAR</div>
+        <div class="page-card-content">
+          <div class="page-card-num" style="font-family:'Cormorant Garamond',serif">Feb</div>
+          <div class="page-card-label">FEBRUARY 2026</div>
+          <div class="mini-dots">
+            <div class="mini-dot"></div><div class="mini-dot"></div><div class="mini-dot"></div>
+            <div class="mini-dot"></div><div class="mini-dot"></div><div class="mini-dot"></div>
+            <div class="mini-dot"></div><div class="mini-dot"></div><div class="mini-dot"></div>
+            <div class="mini-dot"></div><div class="mini-dot"></div><div class="mini-dot"></div>
+            <div class="mini-dot"></div><div class="mini-dot"></div>
+          </div>
+        </div>
+        <div class="page-type-label">MONTHLY</div>
+      </div>
+    </div>
+
+    <div class="page-card page-card-habit reveal reveal-delay-1">
+      <div class="page-card-bg"></div>
+      <div class="page-card-inner">
+        <div class="page-card-header">HABIT TRACKER</div>
+        <div class="page-card-content">
+          <div class="page-card-num" style="color:#2C4A3E">Mar</div>
+          <div class="page-card-label">MARCH 2026 · 31 DAYS</div>
+          <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px;">
+            <div style="height:6px;background:rgba(44,74,62,0.08);border-radius:3px;display:flex;gap:2px;padding:1px;">
+              <div style="width:60%;background:var(--forest);border-radius:2px;opacity:0.6;"></div>
+            </div>
+            <div style="height:6px;background:rgba(44,74,62,0.08);border-radius:3px;display:flex;gap:2px;padding:1px;">
+              <div style="width:80%;background:var(--sage);border-radius:2px;opacity:0.6;"></div>
+            </div>
+            <div style="height:6px;background:rgba(44,74,62,0.08);border-radius:3px;display:flex;gap:2px;padding:1px;">
+              <div style="width:45%;background:var(--gold);border-radius:2px;opacity:0.6;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="page-type-label">HABIT TRACKER</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ─────────────────────────────────────────────── -->
+<section class="pricing" id="pricing">
+  <div class="reveal">
+    <div class="section-tag">PRICING</div>
+    <h2 class="section-title">Choose your <em>plan</em></h2>
+    <p class="section-sub">Start with one month, go all-in for the year, or let us deliver each month fresh — your choice.</p>
+  </div>
+
+  <div class="pricing-grid">
+
+    <!-- Plan 1: Single Month -->
+    <div class="plan plan-single reveal reveal-delay-1">
+      <div class="plan-top">
+        <div class="plan-icon">📄</div>
+        <div class="plan-name">Single Month</div>
+        <div class="plan-tagline">Try before you commit. Pick any month you need, download instantly.</div>
+        <div class="plan-price-wrap">
+          <div class="plan-price"><sup>$</sup>1</div>
+          <div class="plan-period">per month · one-time</div>
+        </div>
+      </div>
+      <div class="plan-features">
+        <div class="plan-feature">
+          <div class="plan-feature-icon">✓</div>
+          Choose any single month
+        </div>
+        <div class="plan-feature">
+          <div class="plan-feature-icon">✓</div>
+          Instant PDF download
+        </div>
+        <div class="plan-feature">
+          <div class="plan-feature-icon">✓</div>
+          40–44 pages per month
+        </div>
+        <div class="plan-feature">
+          <div class="plan-feature-icon">✓</div>
+          Daily, weekly & monthly pages
+        </div>
+        <div class="plan-feature">
+          <div class="plan-feature-icon">✓</div>
+          Habit tracker included
+        </div>
+      </div>
+      <button class="plan-cta" onclick="showMonthPicker()">Get This Month →</button>
+    </div>
+
+    <!-- Plan 2: Full Year — FEATURED -->
+    <div class="plan plan-year reveal reveal-delay-2">
+      <div class="plan-badge">BEST VALUE</div>
+      <div class="plan-top">
+        <div class="plan-icon">🗓</div>
+        <div class="plan-name">Full Year 2026</div>
+        <div class="plan-tagline">All 12 months delivered at once. The complete planner experience.</div>
+        <div class="plan-price-wrap">
+          <div class="plan-price"><sup>$</sup>6</div>
+          <div class="plan-period">one-time · all 12 months</div>
+          <div class="plan-saving">Save 50% vs monthly</div>
+        </div>
+      </div>
+      <div class="plan-features">
+        <div class="plan-feature">
+          <div class="plan-feature-icon">✓</div>
+          All 12 monthly planners
+        </div>
+        <div class="plan-feature">
+          <div class="plan-feature-icon">✓</div>
+          455 pages total
+        </div>
+        <div class="plan-feature">
+          <div class="plan-feature-icon">✓</div>
+          365 daily pages
+        </div>
+        <div class="plan-feature">
+          <div class="plan-feature-icon">✓</div>
+          Complete goal system
+        </div>
+        <div class="plan-feature">
+          <div class="plan-feature-icon">✓</div>
+          12 habit trackers
+        </div>
+        <div class="plan-feature">
+          <div class="plan-feature-icon">✓</div>
+          Instant download — all files
+        </div>
+      </div>
+      <button class="plan-cta" onclick="window.open('https://payhip.com/b/gbw8U','_blank')">Get the Full Year →</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ───────────────────────────────────────── -->
+<section class="testimonials">
+  <div class="reveal">
+    <div class="section-tag">REVIEWS</div>
+    <h2 class="section-title">What planners are <em>saying</em></h2>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Finally a planner that doesn't overwhelm me. The daily page has exactly what I need — schedule, tasks, and space for notes. Been using it since January and I'm actually sticking with it."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#2C4A3E">S</div>
+        <div>
+          <div class="review-name">Sarah M.</div>
+          <div class="review-location">Dubai, UAE</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The goal system is what sold me. Having yearly → quarterly → weekly all connected makes me feel like I'm actually moving somewhere, not just filling boxes."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#6B8F71">A</div>
+        <div>
+          <div class="review-name">Ahmed K.</div>
+          <div class="review-location">Riyadh, KSA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review reveal reveal-delay-3">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I got the monthly subscription and I love getting a fresh start every month. The habit tracker alone is worth it — I've kept 3 habits going for 60+ days now."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#C9A96E">L</div>
+        <div>
+          <div class="review-name">Layla R.</div>
+          <div class="review-location">Cairo, Egypt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ────────────────────────────────────────────────── -->
+<section class="faq">
+  <div class="reveal" style="text-align:center">
+    <div class="section-tag" style="justify-content:center">
+      <span style="width:24px;height:1px;background:var(--gold);display:inline-block"></span>
+      FAQ
+    </div>
+    <h2 class="section-title">Common <em>questions</em></h2>
+  </div>
+
+  <div class="faq-list">
+    <details class="faq-item reveal">
+      <summary class="faq-q">What format do I receive the planner in?</summary>
+      <p class="faq-a">You receive high-quality PDF files — one per month. Each file is optimized for both digital use (GoodNotes, Notability, iPad) and printing on A4 or Letter paper at home or at a print shop.</p>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary class="faq-q">How does the Monthly Delivery subscription work?</summary>
+      <p class="faq-a">After purchasing the subscription, you receive January's planner immediately. On the 1st of each following month, we email you the new month's planner automatically — no action needed. You'll have all 12 months by December 2026.</p>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary class="faq-q">Can I print the planner?</summary>
+      <p class="faq-a">Yes! The planner is designed at A4 size, 300 DPI — perfect for home printing or professional print shops. We recommend printing double-sided for best results.</p>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary class="faq-q">What's the difference between the Full Year and the subscription?</summary>
+      <p class="faq-a">With the Full Year ($6), you get all 12 months immediately in one download. With the subscription ($8), you receive each month on the 1st — ideal if you prefer a fresh start each month and don't want to manage all files at once.</p>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary class="faq-q">Can I use this on my iPad or GoodNotes?</summary>
+      <p class="faq-a">Absolutely. The PDF works perfectly with GoodNotes, Notability, and any other PDF annotation app. Simply import the file and start writing with your Apple Pencil.</p>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary class="faq-q">Is there a refund policy?</summary>
+      <p class="faq-a">Due to the digital nature of the product, all sales are final. However, if you experience any issues with your files, contact us and we'll make it right immediately.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ── CTA BANNER ─────────────────────────────────────────── -->
+<section style="background:var(--forest);text-align:center;padding:80px;">
+  <div class="reveal">
+    <div class="section-tag" style="justify-content:center;color:var(--gold)">START TODAY</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,52px);font-weight:300;color:var(--ivory);line-height:1.1;margin-bottom:16px;">
+      Your most intentional year<br>starts with a <em style="color:var(--gold)">single page.</em>
+    </h2>
+    <p style="color:rgba(200,221,208,0.7);font-size:15px;font-weight:300;margin-bottom:40px;">
+      Join thousands of people who plan with purpose in 2026.
+    </p>
+    <a href="#pricing" style="display:inline-block;background:var(--gold);color:white;padding:16px 40px;border-radius:10px;font-size:15px;font-weight:500;text-decoration:none;letter-spacing:0.04em;transition:background 0.2s;" onmouseover="this.style.background='#b8905a'" onmouseout="this.style.background='var(--gold)'">
+      Choose Your Plan →
+    </a>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-brand">Digital <em>Planner</em> 2026</div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Contact</a>
+    <a href="#">Refund Policy</a>
+  </div>
+  <div class="footer-copy">© 2026 Digital Planner Co.</div>
+</footer>
+
+<!-- ── MONTH PICKER MODAL ──────────────────────────────────── -->
+<div id="month-modal" style="display:none;position:fixed;inset:0;background:rgba(26,26,26,0.7);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+  <div style="background:white;border-radius:20px;padding:40px;max-width:480px;width:90%;position:relative;box-shadow:0 40px 80px rgba(0,0,0,0.3);">
+    <button onclick="closeMonthPicker()" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--grey);">✕</button>
+    <div style="font-size:32px;margin-bottom:12px;">📄</div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--forest);margin-bottom:6px;">Choose Your Month</h3>
+    <p style="font-size:14px;color:var(--grey);margin-bottom:24px;font-weight:300;">Select a month — you'll be taken to a secure checkout page.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+      <a href="https://payhip.com/b/Vncum" target="_blank" style="display:block;padding:12px 8px;border-radius:10px;border:1.5px solid var(--light);text-align:center;font-size:13px;font-weight:500;color:var(--forest);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='var(--forest)';this.style.color='white';this.style.borderColor='var(--forest)'" onmouseout="this.style.background='';this.style.color='var(--forest)';this.style.borderColor='var(--light)'">January</a>
+      <a href="https://payhip.com/b/5MJKC" target="_blank" style="display:block;padding:12px 8px;border-radius:10px;border:1.5px solid var(--light);text-align:center;font-size:13px;font-weight:500;color:var(--forest);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='var(--forest)';this.style.color='white';this.style.borderColor='var(--forest)'" onmouseout="this.style.background='';this.style.color='var(--forest)';this.style.borderColor='var(--light)'">February</a>
+      <a href="https://payhip.com/b/etfsI" target="_blank" style="display:block;padding:12px 8px;border-radius:10px;border:1.5px solid var(--light);text-align:center;font-size:13px;font-weight:500;color:var(--forest);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='var(--forest)';this.style.color='white';this.style.borderColor='var(--forest)'" onmouseout="this.style.background='';this.style.color='var(--forest)';this.style.borderColor='var(--light)'">March</a>
+      <a href="https://payhip.com/b/04ESn" target="_blank" style="display:block;padding:12px 8px;border-radius:10px;border:1.5px solid var(--light);text-align:center;font-size:13px;font-weight:500;color:var(--forest);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='var(--forest)';this.style.color='white';this.style.borderColor='var(--forest)'" onmouseout="this.style.background='';this.style.color='var(--forest)';this.style.borderColor='var(--light)'">April</a>
+      <a href="https://payhip.com/b/EanHZ" target="_blank" style="display:block;padding:12px 8px;border-radius:10px;border:1.5px solid var(--light);text-align:center;font-size:13px;font-weight:500;color:var(--forest);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='var(--forest)';this.style.color='white';this.style.borderColor='var(--forest)'" onmouseout="this.style.background='';this.style.color='var(--forest)';this.style.borderColor='var(--light)'">May</a>
+      <a href="https://payhip.com/b/AP2q8" target="_blank" style="display:block;padding:12px 8px;border-radius:10px;border:1.5px solid var(--light);text-align:center;font-size:13px;font-weight:500;color:var(--forest);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='var(--forest)';this.style.color='white';this.style.borderColor='var(--forest)'" onmouseout="this.style.background='';this.style.color='var(--forest)';this.style.borderColor='var(--light)'">June</a>
+      <a href="https://payhip.com/b/IZNS3" target="_blank" style="display:block;padding:12px 8px;border-radius:10px;border:1.5px solid var(--light);text-align:center;font-size:13px;font-weight:500;color:var(--forest);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='var(--forest)';this.style.color='white';this.style.borderColor='var(--forest)'" onmouseout="this.style.background='';this.style.color='var(--forest)';this.style.borderColor='var(--light)'">July</a>
+      <a href="https://payhip.com/b/iyUFd" target="_blank" style="display:block;padding:12px 8px;border-radius:10px;border:1.5px solid var(--light);text-align:center;font-size:13px;font-weight:500;color:var(--forest);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='var(--forest)';this.style.color='white';this.style.borderColor='var(--forest)'" onmouseout="this.style.background='';this.style.color='var(--forest)';this.style.borderColor='var(--light)'">August</a>
+      <a href="https://payhip.com/b/6bcUM" target="_blank" style="display:block;padding:12px 8px;border-radius:10px;border:1.5px solid var(--light);text-align:center;font-size:13px;font-weight:500;color:var(--forest);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='var(--forest)';this.style.color='white';this.style.borderColor='var(--forest)'" onmouseout="this.style.background='';this.style.color='var(--forest)';this.style.borderColor='var(--light)'">September</a>
+      <a href="https://payhip.com/b/yAzaB" target="_blank" style="display:block;padding:12px 8px;border-radius:10px;border:1.5px solid var(--light);text-align:center;font-size:13px;font-weight:500;color:var(--forest);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='var(--forest)';this.style.color='white';this.style.borderColor='var(--forest)'" onmouseout="this.style.background='';this.style.color='var(--forest)';this.style.borderColor='var(--light)'">October</a>
+      <a href="https://payhip.com/b/BEFRd" target="_blank" style="display:block;padding:12px 8px;border-radius:10px;border:1.5px solid var(--light);text-align:center;font-size:13px;font-weight:500;color:var(--forest);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='var(--forest)';this.style.color='white';this.style.borderColor='var(--forest)'" onmouseout="this.style.background='';this.style.color='var(--forest)';this.style.borderColor='var(--light)'">November</a>
+      <a href="https://payhip.com/b/vEolb" target="_blank" style="display:block;padding:12px 8px;border-radius:10px;border:1.5px solid var(--light);text-align:center;font-size:13px;font-weight:500;color:var(--forest);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='var(--forest)';this.style.color='white';this.style.borderColor='var(--forest)'" onmouseout="this.style.background='';this.style.color='var(--forest)';this.style.borderColor='var(--light)'">December</a>
+    </div>
+    <p style="font-size:11px;color:var(--grey);text-align:center;margin-top:16px;">🔒 Secure checkout via Payhip · Instant PDF delivery</p>
+  </div>
+</div>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function showMonthPicker() {
+    document.getElementById('month-modal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMonthPicker() {
+    document.getElementById('month-modal').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('month-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeMonthPicker();
+  });
+</script>
+</body>
+</html>
